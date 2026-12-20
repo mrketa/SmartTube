@@ -110,9 +110,11 @@ public class ComplexImageView extends RelativeLayout {
             return;
         }
 
+        float density = getResources().getDisplayMetrics().density;
         GradientDrawable badgeBg = new GradientDrawable();
         badgeBg.setColor(color);
-        badgeBg.setCornerRadius(getResources().getDisplayMetrics().density * 4f);
+        badgeBg.setCornerRadius(density * 5f);
+        badgeBg.setStroke(Math.max(1, Math.round(density * 0.75f)), 0x33FFFFFF);
         mBadgeText.setBackground(badgeBg);
     }
 
