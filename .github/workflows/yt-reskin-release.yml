@@ -35,6 +35,7 @@ jobs:
         id: sync
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -46,7 +47,7 @@ jobs:
           SHOULD_BUILD="true"
           if git merge-base --is-ancestor upstream/master HEAD; then
             echo "Already up to date with upstream/master."
-            if [ "${{ github.event_name }}" = "schedule" ] && gh release view latest >/dev/null 2>&1; then
+            if [ "${{ github.event_name }}" = "schedule" ] && gh release view latest -R "$GH_REPO" >/dev/null 2>&1; then
               SHOULD_BUILD="false"
             fi
           else
@@ -145,25 +146,26 @@ jobs:
         if: steps.sync.outputs.should_build == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           VER_NAME="${{ steps.meta.outputs.version_name }}"
           VER_CODE="${{ steps.meta.outputs.version_code }}"
           TITLE="SmartTube YouTube-TV Reskin ${VER_NAME} (${VER_CODE})"
-          NOTES="Auto-built signed YouTube-TV OLED reskin synced from yuliskov/SmartTube (${VER_NAME}, versionCode ${VER_CODE}). Built-in auto-updater points to ${{ github.repository }}."
+          NOTES="Auto-built signed YouTube-TV OLED reskin synced from yuliskov/SmartTube (${VER_NAME}, versionCode ${VER_CODE}). Built-in auto-updater points to ${GH_REPO}."
 
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest \
+          if gh release view latest -R "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload latest -R "$GH_REPO" \
               dist/SmartTube_yt_armeabi-v7a.apk \
               dist/SmartTube_yt_arm64-v8a.apk \
               dist/SmartTube_yt_x86.apk \
               dist/smarttube_stable2.json \
               --clobber
-            gh release edit latest --title "$TITLE" --notes "$NOTES" --latest
+            gh release edit latest -R "$GH_REPO" --title "$TITLE" --notes "$NOTES" --latest
           else
             git tag -f latest HEAD
             git push -f origin latest
-            gh release create latest \
+            gh release create latest -R "$GH_REPO" \
               dist/SmartTube_yt_armeabi-v7a.apk \
               dist/SmartTube_yt_arm64-v8a.apk \
               dist/SmartTube_yt_x86.apk \
