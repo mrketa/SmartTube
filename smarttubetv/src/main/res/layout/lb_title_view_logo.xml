@@ -1,57 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!-- Title Logo with embedded clock -->
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:layout_gravity="center_vertical|end"
+              android:layout_width="0dp"
+              android:layout_height="0dp"
+              android:visibility="gone"
               android:orientation="horizontal">
-    <!-- Global clock -->
-    <LinearLayout android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_gravity="center_vertical"
-                  android:gravity="center_horizontal"
-                  android:orientation="vertical">
-        <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView
-            android:id="@+id/global_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/yt_clock_pill"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
-            android:textSize="14sp"
-            android:textColor="@color/yt_clock_text"
-            android:fontFamily="sans-serif-medium"
-            android:fontFeatureSettings="tnum"
-            android:letterSpacing="0.02"
-            style="?attr/browseTitleTextStyle"
-            android:visibility="gone" />
-        <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView
-            android:id="@+id/global_date"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:textSize="0sp"
-            android:visibility="gone" />
-    </LinearLayout>
-
-    <FrameLayout android:layout_width="0dp"
-                 android:layout_height="0dp"
-                 android:layout_gravity="center_vertical">
-        <ImageView
-            android:id="@+id/title_badge"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:src="@null"
-            android:visibility="gone"
-            style="?attr/browseTitleIconStyle"/>
-
-        <TextView
-            android:id="@+id/title_text"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            style="?attr/browseTitleTextStyle"/>
-    </FrameLayout>
+    <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView
+        android:id="@+id/global_date"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:textSize="0sp"
+        android:visibility="gone" />
+    <ImageView
+        android:id="@+id/title_badge"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@null"
+        android:visibility="gone"
+        style="?attr/browseTitleIconStyle"/>
+    <TextView
+        android:id="@+id/title_text"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        style="?attr/browseTitleTextStyle"/>
 </LinearLayout>

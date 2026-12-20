@@ -178,9 +178,10 @@
         <item name="android:paddingBottom">4dp</item>
     </style>
     <style name="YT.Card.Title" parent="Widget.Leanback.ImageCardView.TitleStyle">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/yt_card_text_unfocused</item>
+        <item name="android:letterSpacing">-0.01</item>
         <item name="android:lineSpacingExtra">1dp</item>
         <item name="android:layout_marginBottom">0dp</item>
     </style>
@@ -194,7 +195,9 @@
         <item name="android:textColor">#F5F5F5</item>
         <item name="android:textSize">20sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:drawableStart">@drawable/yt_section_accent</item>
+        <item name="android:drawablePadding">10dp</item>
         <item name="android:paddingBottom">10dp</item>
     </style>
     <style name="App.Theme.DarkGrey.OLED.Browse" parent="App.Theme.DarkGrey.Browse">

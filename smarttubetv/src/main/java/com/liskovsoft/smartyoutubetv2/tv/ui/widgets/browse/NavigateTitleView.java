@@ -62,6 +62,8 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
     private DateTimeView mGlobalDate;
     private SearchOrbView mSearchOrbView;
     private View mYtWordmark;
+    private View mTopbarDivider;
+    private View mTopbarCapsule;
     private boolean mInitDone;
     private int mFlags = FULL_VIEW_VISIBLE;
     private int mIconWidth;
@@ -157,6 +159,21 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
             mYtWordmark.setVisibility(mSearchVisibility);
         }
 
+        if (mTopbarDivider != null) {
+            mTopbarDivider.setVisibility(mSearchVisibility == View.VISIBLE && mIsGlobalClockEnabled ? View.VISIBLE : View.GONE);
+        }
+
+        if (mTopbarCapsule != null) {
+            mTopbarCapsule.setBackgroundResource(mSearchVisibility == View.VISIBLE ? R.drawable.yt_topbar_pill : 0);
+        }
+
+        if (mGlobalClock != null && mIsGlobalClockEnabled) {
+            mGlobalClock.setBackgroundResource(mSearchVisibility == View.VISIBLE ? 0 : R.drawable.yt_clock_pill);
+            int padH = Math.round(getResources().getDisplayMetrics().density * (mSearchVisibility == View.VISIBLE ? 0f : 12f));
+            int padV = Math.round(getResources().getDisplayMetrics().density * (mSearchVisibility == View.VISIBLE ? 0f : 4f));
+            mGlobalClock.setPadding(padH, padV, padH, padV);
+        }
+
         if (mIsAccountViewEnabled) {
             mAccountView.setVisibility(mSearchVisibility);
         }
@@ -199,6 +216,8 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
 
         mSearchOrbView = findViewById(R.id.title_orb);
         mYtWordmark = findViewById(R.id.yt_wordmark);
+        mTopbarDivider = findViewById(R.id.yt_topbar_divider);
+        mTopbarCapsule = findViewById(R.id.yt_topbar_capsule);
 
         mAccountView = findViewById(R.id.account_orb);
         mAccountView.setOnOrbClickedListener(v -> AccountSelectionPresenter.instance(getContext()).nextAccountOrDialog());

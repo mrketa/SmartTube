@@ -3,6 +3,7 @@ package com.liskovsoft.smartyoutubetv2.tv.presenter;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
 import android.os.Build.VERSION;
@@ -99,7 +100,7 @@ public class VideoCardPresenter extends LongClickPresenter {
         cardView.enableBadge(isBadgeEnabled());
         cardView.enableTitle(isTitleEnabled());
         cardView.enableContent(isContentEnabled());
-        cardView.setBackgroundColor(mDefaultBackgroundColor); // background is temporarily visible during animations
+        cardView.setBackgroundColor(mIsDarkSelectedCard ? Color.TRANSPARENT : mDefaultBackgroundColor); // seamless over ambient glow
         if (VERSION.SDK_INT >= 21) {
             View mainImageWrapper = cardView.findViewById(R.id.main_image_wrapper);
             if (mainImageWrapper != null) {
@@ -128,7 +129,7 @@ public class VideoCardPresenter extends LongClickPresenter {
 
         View infoField = view.findViewById(R.id.info_field);
         if (infoField != null) {
-            infoField.setBackgroundColor(backgroundColor);
+            infoField.setBackgroundColor(mIsDarkSelectedCard ? Color.TRANSPARENT : backgroundColor);
         }
 
         TextView titleText = view.findViewById(R.id.title_text);
@@ -144,7 +145,10 @@ public class VideoCardPresenter extends LongClickPresenter {
             View mainImageWrapper = view.findViewById(R.id.main_image_wrapper);
             if (mainImageWrapper != null) {
                 mainImageWrapper.setForeground(
-                        selected ? ContextCompat.getDrawable(view.getContext(), R.drawable.yt_thumb_focus_border) : null
+                        ContextCompat.getDrawable(
+                                view.getContext(),
+                                selected ? R.drawable.yt_thumb_focus_border : R.drawable.yt_thumb_idle_border
+                        )
                 );
             }
         }

@@ -1,119 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!-- MOD: add custom widgets to the title -->
-
-<!--
-     Copyright (C) 2014 The Android Open Source Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
        xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <include layout="@layout/lb_title_view_logo"/>
 
-    <!-- MOD: add additional buttons -->
-    <LinearLayout android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:orientation="horizontal"
-                  android:gravity="center_vertical"
-                  android:layout_gravity="center_vertical|start">
-        <!-- YouTube wordmark on the left -->
-        <LinearLayout android:id="@+id/yt_wordmark"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:orientation="horizontal"
-                      android:gravity="center_vertical"
-                      android:layout_marginEnd="28dp">
-            <ImageView
-                android:layout_width="34dp"
-                android:layout_height="24dp"
-                android:src="@drawable/yt_browse_logo"
-                android:scaleType="fitCenter"
-                android:contentDescription="@null" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
-                android:text="YouTube"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="-0.045"
-                android:includeFontPadding="false" />
-        </LinearLayout>
+    <!-- Left: clean YouTube wordmark -->
+    <LinearLayout
+        android:id="@+id/yt_wordmark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|start"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:src="@drawable/yt_browse_logo" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.045"
+            android:text="YouTube"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Right: unified floating glass capsule (Search, Profile, Language/PiP, Clock) -->
+    <LinearLayout
+        android:id="@+id/yt_topbar_capsule"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:background="@drawable/yt_topbar_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="4dp">
 
         <androidx.leanback.widget.SearchOrbView
             android:id="@+id/title_orb"
-            android:layout_height="wrap_content"
             android:layout_width="wrap_content"
-            android:transitionGroup="true"
-            android:layout_gravity="center_vertical|start"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
             android:nextFocusRight="@id/account_orb"
+            android:transitionGroup="true"
             android:visibility="invisible" />
 
         <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.search.LongClickSearchOrbView
             android:id="@+id/account_orb"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:transitionGroup="true"
-            android:layout_marginStart="@dimen/search_bar_right_items_margin"
+            android:layout_marginStart="6dp"
             android:nextFocusLeft="@id/title_orb"
             android:nextFocusRight="@id/language_orb"
-            app:searchOrbIcon="@drawable/browse_title_account"
-            app:searchOrbColor="@color/orb_color"
+            android:transitionGroup="true"
+            android:visibility="gone"
             app:searchOrbBrightColor="@color/orb_bright_color"
-            app:searchOrbIconColor="@color/orb_icon_color"
-            android:visibility="gone" />
+            app:searchOrbColor="@color/orb_color"
+            app:searchOrbIcon="@drawable/browse_title_account"
+            app:searchOrbIconColor="@color/orb_icon_color" />
 
         <androidx.leanback.widget.SearchOrbView
             android:id="@+id/language_orb"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:transitionGroup="true"
-            android:layout_marginStart="@dimen/search_bar_right_items_margin"
+            android:layout_marginStart="6dp"
             android:nextFocusLeft="@id/account_orb"
             android:nextFocusRight="@id/exit_pip"
-            app:searchOrbIcon="@drawable/search_bar_language_orb"
-            app:searchOrbColor="@color/orb_color"
+            android:transitionGroup="true"
+            android:visibility="gone"
             app:searchOrbBrightColor="@color/orb_bright_color"
-            app:searchOrbIconColor="@color/orb_icon_color"
-            android:visibility="gone" />
+            app:searchOrbColor="@color/orb_color"
+            app:searchOrbIcon="@drawable/search_bar_language_orb"
+            app:searchOrbIconColor="@color/orb_icon_color" />
 
         <androidx.leanback.widget.SearchOrbView
             android:id="@+id/exit_pip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:transitionGroup="true"
-            android:layout_marginStart="@dimen/search_bar_right_items_margin"
+            android:layout_marginStart="6dp"
             android:nextFocusLeft="@id/language_orb"
-            app:searchOrbIcon="@drawable/browse_title_pip"
-            app:searchOrbColor="@color/orb_color"
+            android:transitionGroup="true"
+            android:visibility="gone"
             app:searchOrbBrightColor="@color/orb_bright_color"
-            app:searchOrbIconColor="@color/orb_icon_color"
-            android:visibility="gone" />
+            app:searchOrbColor="@color/orb_color"
+            app:searchOrbIcon="@drawable/browse_title_pip"
+            app:searchOrbIconColor="@color/orb_icon_color" />
 
         <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.marqueetextviewcompat.TitleMarqueeTextViewCompat
             android:id="@+id/pip_title"
+            style="?attr/browseTitleTextStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/search_bar_right_items_margin"
             android:layout_gravity="center_vertical"
-            android:maxWidth="@dimen/pip_title_max_width"
-            android:textSize="@dimen/pip_title_size"
-            style="?attr/browseTitleTextStyle"
+            android:layout_marginStart="10dp"
             android:ellipsize="marquee"
+            android:maxWidth="@dimen/pip_title_max_width"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/yt_topbar_divider"
+            android:layout_width="1dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="12dp"
+            android:background="#33FFFFFF" />
+
+        <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView
+            android:id="@+id/global_time"
+            style="?attr/browseTitleTextStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.02"
+            android:textColor="#E5E5E5"
+            android:textSize="14sp"
             android:visibility="gone" />
     </LinearLayout>
 </merge>
