@@ -149,17 +149,29 @@ jobs:
           set -euo pipefail
           VER_NAME="${{ steps.meta.outputs.version_name }}"
           VER_CODE="${{ steps.meta.outputs.version_code }}"
+          TITLE="SmartTube YouTube-TV Reskin ${VER_NAME} (${VER_CODE})"
+          NOTES="Auto-built signed YouTube-TV OLED reskin synced from yuliskov/SmartTube (${VER_NAME}, versionCode ${VER_CODE}). Built-in auto-updater points to ${{ github.repository }}."
 
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest \
-            dist/SmartTube_yt_armeabi-v7a.apk \
-            dist/SmartTube_yt_arm64-v8a.apk \
-            dist/SmartTube_yt_x86.apk \
-            dist/smarttube_stable2.json \
-            --target yt-reskin \
-            --title "SmartTube YouTube-TV Reskin ${VER_NAME} (${VER_CODE})" \
-            --notes "Auto-built signed YouTube-TV OLED reskin synced from \`yuliskov/SmartTube\` (${VER_NAME}, versionCode ${VER_CODE}). Built-in auto-updater points to \`${{ github.repository }}\`." \
-            --latest
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest \
+              dist/SmartTube_yt_armeabi-v7a.apk \
+              dist/SmartTube_yt_arm64-v8a.apk \
+              dist/SmartTube_yt_x86.apk \
+              dist/smarttube_stable2.json \
+              --clobber
+            gh release edit latest --title "$TITLE" --notes "$NOTES" --latest
+          else
+            git tag -f latest HEAD
+            git push -f origin latest
+            gh release create latest \
+              dist/SmartTube_yt_armeabi-v7a.apk \
+              dist/SmartTube_yt_arm64-v8a.apk \
+              dist/SmartTube_yt_x86.apk \
+              dist/smarttube_stable2.json \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              --latest
+          fi
 
       - name: Cleanup Signing Files
         if: always()
