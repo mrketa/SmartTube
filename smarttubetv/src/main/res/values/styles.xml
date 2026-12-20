@@ -170,12 +170,13 @@
 
     <!--  Color scheme: Dark Grey (OLED)  -->
     <style name="App.Theme.DarkGrey.OLED.Browse" parent="App.Theme.DarkGrey.Browse">
+        <item name="brandColor">@color/yt_sidebar_bg</item>
         <item name="brandAccentColor">@color/semi_transparent</item>
-        <item name="cardSelectedBackground">@color/card_selected_background_white_grey</item>
-        <item name="appLogo">@null</item>
+        <item name="cardSelectedBackground">@color/yt_card_focus_bg</item>
+        <item name="appLogo">@drawable/yt_browse_logo</item>
     </style>
     <style name="App.Theme.DarkGrey.OLED.Player" parent="App.Theme.DarkGrey.Player">
-        <item name="cardSelectedBackground">@color/card_selected_background_white_grey</item>
+        <item name="cardSelectedBackground">@color/yt_card_focus_bg</item>
     </style>
     <!--  End Color scheme: Dark Grey (OLED)  -->
 

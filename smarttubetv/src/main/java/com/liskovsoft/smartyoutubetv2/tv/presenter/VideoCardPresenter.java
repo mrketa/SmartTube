@@ -3,14 +3,17 @@ package com.liskovsoft.smartyoutubetv2.tv.presenter;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
 import android.os.Build.VERSION;
 import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.leanback.widget.Presenter;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
@@ -37,8 +40,11 @@ public class VideoCardPresenter extends LongClickPresenter {
     private static final String TAG = VideoCardPresenter.class.getSimpleName();
     private int mDefaultBackgroundColor = -1;
     private int mDefaultTextColor = -1;
+    private int mDefaultContentTextColor = -1;
     private int mSelectedBackgroundColor = -1;
     private int mSelectedTextColor = -1;
+    private int mSelectedContentTextColor = -1;
+    private boolean mIsDarkSelectedCard;
     private int mCardPreviewType;
     private int mThumbQuality;
     private int mWidth;
@@ -54,8 +60,16 @@ public class VideoCardPresenter extends LongClickPresenter {
                 ContextCompat.getColor(context, R.color.card_default_text);
         mSelectedBackgroundColor =
                 ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardSelectedBackground));
-        mSelectedTextColor =
-                ContextCompat.getColor(context, R.color.card_selected_text_grey);
+        mIsDarkSelectedCard = ColorUtils.calculateLuminance(mSelectedBackgroundColor) < 0.5;
+        if (mIsDarkSelectedCard) {
+            mSelectedTextColor = ContextCompat.getColor(context, R.color.yt_card_text_primary);
+            mDefaultContentTextColor = ContextCompat.getColor(context, R.color.yt_card_text_secondary);
+            mSelectedContentTextColor = ContextCompat.getColor(context, R.color.yt_card_text_secondary_selected);
+        } else {
+            mSelectedTextColor = ContextCompat.getColor(context, R.color.card_selected_text_grey);
+            mDefaultContentTextColor = mDefaultTextColor;
+            mSelectedContentTextColor = mSelectedTextColor;
+        }
 
         mCardPreviewType = getCardPreviewType(context);
         mThumbQuality = getThumbQuality(context);
@@ -85,9 +99,19 @@ public class VideoCardPresenter extends LongClickPresenter {
         cardView.enableTitle(isTitleEnabled());
         cardView.enableContent(isContentEnabled());
         cardView.setBackgroundColor(mDefaultBackgroundColor); // background is temporarily visible during animations
-        //if (VERSION.SDK_INT >= 23 && MainUIData.instance(context).isUiTweakEnabled(MainUIData.UI_TWEAK_ROUNDED_CORNERS)) {
-        //    cardView.setForeground(ContextCompat.getDrawable(context, R.drawable.lb_card_outline));
-        //}
+        if (VERSION.SDK_INT >= 21) {
+            View mainImageWrapper = cardView.findViewById(R.id.main_image_wrapper);
+            if (mainImageWrapper != null) {
+                final float radius = context.getResources().getDimension(R.dimen.lb_rounded_rect_corner_radius);
+                mainImageWrapper.setOutlineProvider(new ViewOutlineProvider() {
+                    @Override
+                    public void getOutline(View view, Outline outline) {
+                        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+                    }
+                });
+                mainImageWrapper.setClipToOutline(true);
+            }
+        }
         updateCardBackgroundColor(cardView, false);
         return new ViewHolder(cardView);
     }
@@ -112,7 +136,16 @@ public class VideoCardPresenter extends LongClickPresenter {
         }
         TextView contentText = view.findViewById(R.id.content_text);
         if (contentText != null) {
-            contentText.setTextColor(textColor);
+            contentText.setTextColor(selected ? mSelectedContentTextColor : mDefaultContentTextColor);
+        }
+
+        if (mIsDarkSelectedCard && VERSION.SDK_INT >= 23) {
+            View mainImageWrapper = view.findViewById(R.id.main_image_wrapper);
+            if (mainImageWrapper != null) {
+                mainImageWrapper.setForeground(
+                        selected ? ContextCompat.getDrawable(view.getContext(), R.drawable.yt_thumb_focus_border) : null
+                );
+            }
         }
     }
 
@@ -136,7 +169,7 @@ public class VideoCardPresenter extends LongClickPresenter {
                 video.badge
         );
         cardView.setBadgeColor(video.hasNewContent || video.isLive || video.isUpcoming ?
-                ContextCompat.getColor(context, R.color.dark_red) : ContextCompat.getColor(context, R.color.black));
+                ContextCompat.getColor(context, R.color.yt_badge_live_bg) : ContextCompat.getColor(context, R.color.yt_badge_bg));
 
         if (mCardPreviewType != MainUIData.CARD_PREVIEW_DISABLED) {
             cardView.setPreview(video);

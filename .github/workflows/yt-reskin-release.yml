@@ -1,0 +1,166 @@
+name: Build YouTube-TV Reskin Release
+
+on:
+  push:
+    branches: [ "yt-reskin" ]
+    paths-ignore:
+      - "**.md"
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-reskin-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SIGNING_KEY: ${{ secrets.SIGNING_KEY != '' }}
+
+    steps:
+      - name: Checkout yt-reskin
+        uses: actions/checkout@v4
+        with:
+          ref: yt-reskin
+          submodules: recursive
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Sync upstream/master
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream https://github.com/yuliskov/SmartTube.git 2>/dev/null || git remote set-url upstream https://github.com/yuliskov/SmartTube.git
+          git fetch upstream master
+
+          SHOULD_BUILD="true"
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "Already up to date with upstream/master."
+            if [ "${{ github.event_name }}" = "schedule" ] && gh release view latest >/dev/null 2>&1; then
+              SHOULD_BUILD="false"
+            fi
+          else
+            echo "Merging upstream/master into yt-reskin..."
+            git merge --no-edit -m "chore: sync upstream/master [skip ci]" upstream/master
+            git submodule update --init --recursive
+            git push origin yt-reskin
+            SHOULD_BUILD="true"
+          fi
+
+          echo "should_build=${SHOULD_BUILD}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 17
+        if: steps.sync.outputs.should_build == 'true'
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Configure Signing Keystore
+        if: steps.sync.outputs.should_build == 'true' && env.HAS_SIGNING_KEY == 'true'
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$SIGNING_KEY" | tr -d '\r\n ' | base64 --decode > "${GITHUB_WORKSPACE}/key.jks"
+          {
+            echo "storePassword=${KEY_STORE_PASSWORD}"
+            echo "keyAlias=${ALIAS}"
+            echo "keyPassword=${KEY_PASSWORD}"
+            echo "storeFile=${GITHUB_WORKSPACE}/key.jks"
+          } > keystore.properties
+
+      - name: Verify Signing Config Exists
+        if: steps.sync.outputs.should_build == 'true'
+        run: |
+          if [ ! -f keystore.properties ] || [ ! -s "${GITHUB_WORKSPACE}/key.jks" ]; then
+            echo "::error::Missing signing keystore secrets (SIGNING_KEY, KEY_STORE_PASSWORD, ALIAS, KEY_PASSWORD). Refusing to publish unsigned/debug APK."
+            exit 1
+          fi
+
+      - name: Build ststable Release APKs
+        if: steps.sync.outputs.should_build == 'true'
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew assembleStstableRelease --no-daemon
+
+      - name: Package APKs and Update Metadata
+        if: steps.sync.outputs.should_build == 'true'
+        id: meta
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          APK_DIR="smarttubetv/build/outputs/apk/ststable/release"
+          ls -lh "$APK_DIR"
+
+          cp "$APK_DIR"/*_armeabi-v7a.apk dist/SmartTube_yt_armeabi-v7a.apk
+          cp "$APK_DIR"/*_arm64-v8a.apk dist/SmartTube_yt_arm64-v8a.apk
+          cp "$APK_DIR"/*_x86.apk dist/SmartTube_yt_x86.apk
+
+          VER_CODE=$(grep -E '^\s*versionCode\s+[0-9]+' smarttubetv/build.gradle | head -n 1 | awk '{print $2}')
+          VER_NAME=$(grep -E '^\s*versionName\s+"' smarttubetv/build.gradle | head -n 1 | awk -F'"' '{print $2}')
+          echo "version_code=${VER_CODE}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${VER_NAME}" >> "$GITHUB_OUTPUT"
+
+          REPO="${{ github.repository }}"
+          cat > dist/smarttube_stable2.json <<EOF
+          {
+            "package": {
+              "downloadUrlList": [
+                "https://github.com/${REPO}/releases/download/latest/SmartTube_yt_armeabi-v7a.apk"
+              ],
+              "downloadUrlList_arm64-v8a": [
+                "https://github.com/${REPO}/releases/download/latest/SmartTube_yt_arm64-v8a.apk"
+              ],
+              "downloadUrlList_x86": [
+                "https://github.com/${REPO}/releases/download/latest/SmartTube_yt_x86.apk"
+              ]
+            },
+            "${VER_NAME}": {
+              "versionCode": ${VER_CODE},
+              "changelog": [
+                "Synced from yuliskov/SmartTube (${VER_NAME}) + YouTube-TV OLED UI reskin"
+              ]
+            }
+          }
+          EOF
+          cat dist/smarttube_stable2.json
+
+      - name: Publish latest Release
+        if: steps.sync.outputs.should_build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VER_NAME="${{ steps.meta.outputs.version_name }}"
+          VER_CODE="${{ steps.meta.outputs.version_code }}"
+
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest \
+            dist/SmartTube_yt_armeabi-v7a.apk \
+            dist/SmartTube_yt_arm64-v8a.apk \
+            dist/SmartTube_yt_x86.apk \
+            dist/smarttube_stable2.json \
+            --target yt-reskin \
+            --title "SmartTube YouTube-TV Reskin ${VER_NAME} (${VER_CODE})" \
+            --notes "Auto-built signed YouTube-TV OLED reskin synced from \`yuliskov/SmartTube\` (${VER_NAME}, versionCode ${VER_CODE}). Built-in auto-updater points to \`${{ github.repository }}\`." \
+            --latest
+
+      - name: Cleanup Signing Files
+        if: always()
+        run: rm -f "${GITHUB_WORKSPACE}/key.jks" keystore.properties

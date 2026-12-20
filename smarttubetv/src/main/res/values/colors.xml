@@ -34,7 +34,16 @@
     <color name="scheme_grey_background">#181818</color>
     <color name="scheme_grey_background_dark">#181818</color>
     <color name="scheme_grey_shelf_background_dark">#000000</color>
-    <color name="scheme_grey_card_background_dark">#121212</color>
+    <color name="scheme_grey_card_background_dark">#000000</color>
+
+    <!-- YouTube TV reskin colors -->
+    <color name="yt_card_focus_bg">#000000</color>
+    <color name="yt_card_text_primary">#FFFFFF</color>
+    <color name="yt_card_text_secondary">#AAAAAA</color>
+    <color name="yt_card_text_secondary_selected">#E0E0E0</color>
+    <color name="yt_badge_bg">#CC000000</color>
+    <color name="yt_badge_live_bg">#E6CC0000</color>
+    <color name="yt_sidebar_bg">#0F0F0F</color>
 
     <!-- Red color scheme -->
     <color name="scheme_red_background">#131313</color>
