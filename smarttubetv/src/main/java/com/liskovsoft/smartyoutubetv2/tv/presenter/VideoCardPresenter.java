@@ -62,6 +62,7 @@ public class VideoCardPresenter extends LongClickPresenter {
                 ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardSelectedBackground));
         mIsDarkSelectedCard = ColorUtils.calculateLuminance(mSelectedBackgroundColor) < 0.5;
         if (mIsDarkSelectedCard) {
+            mDefaultTextColor = ContextCompat.getColor(context, R.color.yt_card_text_unfocused);
             mSelectedTextColor = ContextCompat.getColor(context, R.color.yt_card_text_primary);
             mDefaultContentTextColor = ContextCompat.getColor(context, R.color.yt_card_text_secondary);
             mSelectedContentTextColor = ContextCompat.getColor(context, R.color.yt_card_text_secondary_selected);

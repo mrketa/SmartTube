@@ -140,7 +140,7 @@ public class ComplexImageCardView extends ImageCardView {
         }
 
         titleView.setMaxLines(lines);
-        titleView.setLines(lines);
+        titleView.setMinLines(1);
     }
 
     public void setContentLinesNum(int lines) {
@@ -151,7 +151,7 @@ public class ComplexImageCardView extends ImageCardView {
         }
 
         contentView.setMaxLines(lines);
-        contentView.setLines(lines);
+        contentView.setMinLines(1);
     }
 
     public void enableBadge(boolean enabled) {

@@ -39,11 +39,13 @@
     <!-- YouTube TV reskin colors -->
     <color name="yt_card_focus_bg">#000000</color>
     <color name="yt_card_text_primary">#FFFFFF</color>
-    <color name="yt_card_text_secondary">#AAAAAA</color>
-    <color name="yt_card_text_secondary_selected">#E0E0E0</color>
-    <color name="yt_badge_bg">#CC000000</color>
+    <color name="yt_card_text_unfocused">#E2E2E2</color>
+    <color name="yt_card_text_secondary">#8E8E8E</color>
+    <color name="yt_card_text_secondary_selected">#CCCCCC</color>
+    <color name="yt_badge_bg">#D9000000</color>
     <color name="yt_badge_live_bg">#E6CC0000</color>
     <color name="yt_sidebar_bg">#0F0F0F</color>
+    <color name="yt_clock_text">#9E9E9E</color>
 
     <!-- Red color scheme -->
     <color name="scheme_red_background">#131313</color>
@@ -69,9 +71,9 @@
     <color name="foreground_material_light_mod">@android:color/black</color>
 
     <!-- Default Orb buttons colors: search, accounts, search settings etc -->
-    <color name="orb_color">@color/grey</color>
-    <color name="orb_bright_color">@color/grey</color>
-    <color name="orb_icon_color">@color/white</color>
+    <color name="orb_color">#212121</color>
+    <color name="orb_bright_color">#3D3D3D</color>
+    <color name="orb_icon_color">#F1F1F1</color>
 
     <!-- Search page mic button color -->
     <color name="lb_speech_orb_not_recording">@color/orb_color</color>

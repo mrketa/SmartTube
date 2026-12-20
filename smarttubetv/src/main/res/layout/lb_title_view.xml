@@ -26,7 +26,33 @@
     <LinearLayout android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
                   android:orientation="horizontal"
+                  android:gravity="center_vertical"
                   android:layout_gravity="center_vertical|start">
+        <!-- YouTube wordmark on the left -->
+        <LinearLayout android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal"
+                      android:gravity="center_vertical"
+                      android:layout_marginEnd="28dp">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="24dp"
+                android:src="@drawable/yt_browse_logo"
+                android:scaleType="fitCenter"
+                android:contentDescription="@null" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="YouTube"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.04"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
         <androidx.leanback.widget.SearchOrbView
             android:id="@+id/title_orb"
             android:layout_height="wrap_content"

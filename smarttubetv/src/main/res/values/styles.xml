@@ -169,14 +169,49 @@
     <!--  End Color scheme: Red -->
 
     <!--  Color scheme: Dark Grey (OLED)  -->
+    <style name="YT.Card.InfoArea" parent="Widget.Leanback.ImageCardView.InfoAreaStyle">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@color/yt_card_focus_bg</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+    <style name="YT.Card.Title" parent="Widget.Leanback.ImageCardView.TitleStyle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/yt_card_text_unfocused</item>
+        <item name="android:lineSpacingExtra">1dp</item>
+        <item name="android:layout_marginBottom">0dp</item>
+    </style>
+    <style name="YT.Card.Content" parent="Widget.Leanback.ImageCardView.ContentStyle">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/yt_card_text_secondary</item>
+        <item name="android:layout_marginTop">3dp</item>
+    </style>
+    <style name="YT.Row.Header" parent="Widget.Leanback.Row.Header">
+        <item name="android:textColor">#F1F1F1</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
     <style name="App.Theme.DarkGrey.OLED.Browse" parent="App.Theme.DarkGrey.Browse">
         <item name="brandColor">@color/yt_sidebar_bg</item>
-        <item name="brandAccentColor">@color/semi_transparent</item>
+        <item name="brandAccentColor">@color/orb_color</item>
         <item name="cardSelectedBackground">@color/yt_card_focus_bg</item>
-        <item name="appLogo">@drawable/yt_browse_logo</item>
+        <item name="appLogo">@null</item>
+        <item name="imageCardViewInfoAreaStyle">@style/YT.Card.InfoArea</item>
+        <item name="imageCardViewTitleStyle">@style/YT.Card.Title</item>
+        <item name="imageCardViewContentStyle">@style/YT.Card.Content</item>
+        <item name="rowHeaderStyle">@style/YT.Row.Header</item>
     </style>
     <style name="App.Theme.DarkGrey.OLED.Player" parent="App.Theme.DarkGrey.Player">
         <item name="cardSelectedBackground">@color/yt_card_focus_bg</item>
+        <item name="imageCardViewInfoAreaStyle">@style/YT.Card.InfoArea</item>
+        <item name="imageCardViewTitleStyle">@style/YT.Card.Title</item>
+        <item name="imageCardViewContentStyle">@style/YT.Card.Content</item>
+        <item name="rowHeaderStyle">@style/YT.Row.Header</item>
     </style>
     <!--  End Color scheme: Dark Grey (OLED)  -->
 
