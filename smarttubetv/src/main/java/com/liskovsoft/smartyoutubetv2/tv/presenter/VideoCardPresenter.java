@@ -102,6 +102,7 @@ public class VideoCardPresenter extends LongClickPresenter {
         cardView.enableContent(isContentEnabled());
         cardView.setBackgroundColor(mIsDarkSelectedCard ? Color.TRANSPARENT : mDefaultBackgroundColor); // seamless over ambient glow
         if (VERSION.SDK_INT >= 21) {
+            cardView.setElevation(0f);
             View mainImageWrapper = cardView.findViewById(R.id.main_image_wrapper);
             if (mainImageWrapper != null) {
                 final float radius = context.getResources().getDimension(R.dimen.lb_rounded_rect_corner_radius);

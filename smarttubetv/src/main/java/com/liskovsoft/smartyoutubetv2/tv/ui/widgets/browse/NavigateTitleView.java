@@ -182,9 +182,11 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
             mLanguageView.setVisibility(mSearchVisibility);
         }
 
-        if (mExitPip != null && (PlaybackPresenter.instance(getContext()).isRunningInBackground() || mSearchVisibility != View.VISIBLE)) {
-            mExitPip.setVisibility(mSearchVisibility);
-            mPipTitle.setVisibility(mSearchVisibility);
+        if (mExitPip != null) {
+            boolean isPipActive = PlaybackPresenter.instance(getContext()).isRunningInBackground();
+            int pipVis = (isPipActive && mSearchVisibility == View.VISIBLE) ? View.VISIBLE : View.GONE;
+            mExitPip.setVisibility(pipVis);
+            mPipTitle.setVisibility(pipVis);
         }
 
         if (mIsGlobalClockEnabled) {
