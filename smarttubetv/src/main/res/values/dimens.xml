@@ -48,7 +48,7 @@
 
     <!-- Decrease Browse fragment content top padding. -->
     <!-- Old value: 167dp -->
-    <dimen name="lb_browse_rows_margin_top">96dp</dimen>
+    <dimen name="lb_browse_rows_margin_top">118dp</dimen>
 
     <!-- Increase this value to hide left strip from Browse fragment (when headers collapsed) -->
     <!-- Old value: 238dp -->
